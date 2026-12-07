@@ -14,7 +14,7 @@
 html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:'Inter',system-ui,-apple-system,sans-serif}
 body{margin:0;line-height:inherit}
 h1,h2,h3,p{margin:0}
-button,input,select{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}
 button{background-color:transparent;background-image:none;cursor:pointer}
 button:disabled{cursor:default}
 table{border-collapse:collapse}
@@ -26,6 +26,7 @@ table{border-collapse:collapse}
 .bg-amber-400 { background-color: #fbbf24; }
 .bg-amber-400\/20 { background-color: rgb(251 191 36 / 0.2); }
 .bg-amber-500 { background-color: #f59e0b; }
+.bg-amber-500\/10 { background-color: rgb(245 158 11 / 0.1); }
 .bg-amber-500\/15 { background-color: rgb(245 158 11 / 0.15); }
 .bg-amber-500\/20 { background-color: rgb(245 158 11 / 0.2); }
 .bg-black\/75 { background-color: rgb(0 0 0 / 0.75); }
@@ -38,6 +39,7 @@ table{border-collapse:collapse}
 .bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
 .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
 .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+.bg-indigo-500 { background-color: #6366f1; }
 .bg-indigo-500\/15 { background-color: rgb(99 102 241 / 0.15); }
 .bg-indigo-500\/20 { background-color: rgb(99 102 241 / 0.2); }
 .bg-indigo-600 { background-color: #4f46e5; }
@@ -54,10 +56,12 @@ table{border-collapse:collapse}
 .bg-slate-900\/70 { background-color: rgb(15 23 42 / 0.7); }
 .bg-slate-900\/90 { background-color: rgb(15 23 42 / 0.9); }
 .bg-slate-950 { background-color: #020617; }
+.bg-slate-950\/40 { background-color: rgb(2 6 23 / 0.4); }
 .bg-slate-950\/60 { background-color: rgb(2 6 23 / 0.6); }
 .bg-slate-950\/70 { background-color: rgb(2 6 23 / 0.7); }
 .block { display: block; }
 .border { border-width: 1px; border-style: solid; }
+.border-amber-500\/25 { border-color: rgb(245 158 11 / 0.25); }
 .border-amber-500\/35 { border-color: rgb(245 158 11 / 0.35); }
 .border-amber-500\/50 { border-color: rgb(245 158 11 / 0.5); }
 .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
@@ -72,6 +76,7 @@ table{border-collapse:collapse}
 .border-rose-500\/20 { border-color: rgb(244 63 94 / 0.2); }
 .border-rose-500\/30 { border-color: rgb(244 63 94 / 0.3); }
 .border-rose-500\/35 { border-color: rgb(244 63 94 / 0.35); }
+.border-rose-500\/40 { border-color: rgb(244 63 94 / 0.4); }
 .border-rose-500\/60 { border-color: rgb(244 63 94 / 0.6); }
 .border-sky-500\/30 { border-color: rgb(14 165 233 / 0.3); }
 .border-slate-700 { border-color: #334155; }
@@ -115,6 +120,7 @@ table{border-collapse:collapse}
 .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .group:hover .group-hover\:text-white { color: #ffffff; }
+.h-1\.5 { height: 0.375rem; }
 .h-10 { height: 2.5rem; }
 .h-12 { height: 3rem; }
 .h-16 { height: 4rem; }
@@ -133,7 +139,9 @@ table{border-collapse:collapse}
 .hover\:bg-emerald-500\/25:hover { background-color: rgb(16 185 129 / 0.25); }
 .hover\:bg-indigo-500:hover { background-color: #6366f1; }
 .hover\:bg-indigo-500\/25:hover { background-color: rgb(99 102 241 / 0.25); }
+.hover\:bg-rose-500:hover { background-color: #f43f5e; }
 .hover\:bg-rose-500\/15:hover { background-color: rgb(244 63 94 / 0.15); }
+.hover\:bg-rose-500\/30:hover { background-color: rgb(244 63 94 / 0.3); }
 .hover\:bg-slate-700:hover { background-color: #334155; }
 .hover\:bg-slate-800:hover { background-color: #1e293b; }
 .hover\:bg-slate-800\/70:hover { background-color: rgb(30 41 59 / 0.7); }
@@ -146,6 +154,7 @@ table{border-collapse:collapse}
 .inset-0 { inset: 0px; }
 .inset-x-0 { left: 0px; right: 0px; }
 .items-center { align-items: center; }
+.items-end { align-items: flex-end; }
 .items-start { align-items: flex-start; }
 .justify-between { justify-content: space-between; }
 .justify-center { justify-content: center; }
@@ -179,6 +188,7 @@ table{border-collapse:collapse}
 .mt-1 { margin-top: 0.25rem; }
 .mt-1\.5 { margin-top: 0.375rem; }
 .mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
 .mt-4 { margin-top: 1rem; }
 .mt-6 { margin-top: 1.5rem; }
 .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
@@ -188,12 +198,14 @@ table{border-collapse:collapse}
 .overflow-hidden { overflow: hidden; }
 .overflow-x-auto { overflow-x: auto; }
 .overflow-y-auto { overflow-y: auto; }
+.p-2 { padding: 0.5rem; }
 .p-2\.5 { padding: 0.625rem; }
 .p-3 { padding: 0.75rem; }
 .p-3\.5 { padding: 0.875rem; }
 .p-4 { padding: 1rem; }
 .p-5 { padding: 1.25rem; }
 .p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
 .pl-2 { padding-left: 0.5rem; }
 .pl-3 { padding-left: 0.75rem; }
 .placeholder-slate-500::placeholder { color: #64748b; }
@@ -202,6 +214,7 @@ table{border-collapse:collapse}
 .pr-3 { padding-right: 0.75rem; }
 .pr-4 { padding-right: 1rem; }
 .pt-1 { padding-top: 0.25rem; }
+.pt-2 { padding-top: 0.5rem; }
 .pt-3 { padding-top: 0.75rem; }
 .pt-4 { padding-top: 1rem; }
 .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
@@ -229,6 +242,7 @@ table{border-collapse:collapse}
 .rounded-2xl { border-radius: 1rem; }
 .rounded-full { border-radius: 9999px; }
 .rounded-lg { border-radius: 0.5rem; }
+.rounded-t-lg { border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
 .rounded-xl { border-radius: 0.75rem; }
 .selection\:bg-indigo-500\/30::selection { background-color: rgb(99 102 241 / 0.3); }
 .selection\:text-indigo-200::selection { color: #c7d2fe; }
@@ -239,6 +253,8 @@ table{border-collapse:collapse}
 .shadow-sm { --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
 .shadow-xl { --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); box-shadow: var(--tw-shadow); }
 .shrink-0 { flex-shrink: 0; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
 .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
 .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
 .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
@@ -277,6 +293,7 @@ table{border-collapse:collapse}
 .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
 .text-transparent { color: transparent; }
 .text-white { color: #ffffff; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
 .text-xs { font-size: 0.75rem; line-height: 1rem; }
 .to-indigo-300 { --tw-gradient-to: #a5b4fc; }
 .to-slate-300 { --tw-gradient-to: #cbd5e1; }
@@ -308,6 +325,7 @@ table{border-collapse:collapse}
 .z-40 { z-index: 40; }
 .z-50 { z-index: 50; }
 @media (min-width: 640px) {
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
   .sm\:flex-row { flex-direction: row; }
   .sm\:gap-8 { gap: 2rem; }
   .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -383,6 +401,7 @@ table{border-collapse:collapse}
         <nav class="flex items-center gap-1 ml-2 overflow-x-auto">
           <button data-view="setup" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 whitespace-nowrap transition-colors">Practice</button>
           <button data-view="history" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 whitespace-nowrap transition-colors">My History</button>
+          <button data-view="browse" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 whitespace-nowrap transition-colors">Browse Bank</button>
           <button id="nav-admin-btn" data-view="admin" class="hidden nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 whitespace-nowrap transition-colors">Admin</button>
         </nav>
       </div>
@@ -423,7 +442,9 @@ table{border-collapse:collapse}
       PROFILES: 'scpm_profiles_v1',
       SESSIONS: 'scpm_sessions_v1',
       SB_CONFIG: 'scpm_supabase_cfg_v1',
-      Q_OVERRIDES: 'scpm_q_chapter_overrides_v1'
+      Q_OVERRIDES: 'scpm_q_chapter_overrides_v1',
+      BOOKMARKS: 'scpm_bookmarks_v1',
+      NOTES: 'scpm_notes_v1'
     };
 
     const AVATAR_COLORS = [
@@ -488,6 +509,7 @@ table{border-collapse:collapse}
       profiles: [],
       sessions: [],
       currentUser: null,
+      profilesLoading: false,
       view: 'login',
       adminTab: 'profiles',
       sbConfig: { url: '', anonKey: '' },
@@ -496,6 +518,8 @@ table{border-collapse:collapse}
         selectedChapters: [],
         questionType: 'both',      // 'case' | 'standalone' | 'both'
         importanceMode: 'all',     // 'all' | 'important' | 'high'
+        repeatMode: 'all',         // 'all' | 'new' | 'wrong' | 'bookmarked' | 'repeat'
+        sessionMode: 'exam',       // 'exam' | 'study'
         caseCount: 2,
         standaloneCount: 5,
         useTimer: true,
@@ -503,7 +527,14 @@ table{border-collapse:collapse}
       },
       activeTest: null,
       lastResult: null,
+      resultsWrongOnly: false,
       expandedHistoryId: null,
+      historyWrongOnly: false,
+      browseQuery: '',
+      browseChapter: 'all',
+      browseImportance: 'all',
+      browseBookmarkedOnly: false,
+      browseExpandedId: null,
       adminFilterUserId: 'all',
       adminFilterChapter: 'ch1'
     };
@@ -682,6 +713,51 @@ table{border-collapse:collapse}
       return txt ? JSON.parse(txt) : [];
     }
 
+    async function syncProfilesFromSupabase() {
+      if (!state.sbConfig.url || !state.sbConfig.anonKey) return false;
+      const remoteProfiles = await sbFetch('profiles?select=*&order=created_at.asc');
+      if (Array.isArray(remoteProfiles) && remoteProfiles.length > 0) {
+        state.profiles = remoteProfiles.map(p => ({
+          id: p.id,
+          name: p.name,
+          avatarColor: p.avatar_color,
+          avatarEmoji: p.avatar_emoji,
+          pinHash: p.pin_hash,
+          salt: p.salt,
+          isAdmin: !!p.is_admin,
+          createdAt: p.created_at
+        }));
+        lsSet(STORAGE_KEYS.PROFILES, state.profiles);
+      } else if (Array.isArray(remoteProfiles) && remoteProfiles.length === 0 && state.profiles.length > 0) {
+        for (const p of state.profiles) await sbUpsertProfile(p);
+      }
+      state.sbConnected = true;
+      updateSyncBadge();
+      return true;
+    }
+
+    async function syncSessionsFromSupabase() {
+      if (!state.sbConfig.url || !state.sbConfig.anonKey) return false;
+      const remoteSessions = await sbFetch('practice_sessions?select=*&order=started_at.desc');
+      if (Array.isArray(remoteSessions)) {
+        state.sessions = remoteSessions.map(s => ({
+          id: s.id,
+          profileId: s.profile_id,
+          startedAt: s.started_at,
+          durationSec: s.duration_sec,
+          chapters: s.chapters || [],
+          questionTypes: s.question_types || 'both',
+          caseCount: s.case_count || 0,
+          standaloneCount: s.standalone_count || 0,
+          score: s.score || 0,
+          totalQuestions: s.total_questions || 0,
+          results: s.results_json || []
+        }));
+        lsSet(STORAGE_KEYS.SESSIONS, state.sessions);
+      }
+      return true;
+    }
+
     async function syncFromSupabase() {
       if (!state.sbConfig.url || !state.sbConfig.anonKey) {
         state.sbConnected = false;
@@ -689,43 +765,7 @@ table{border-collapse:collapse}
         return false;
       }
       try {
-        const [remoteProfiles, remoteSessions] = await Promise.all([
-          sbFetch('profiles?select=*&order=created_at.asc'),
-          sbFetch('practice_sessions?select=*&order=started_at.desc')
-        ]);
-        if (Array.isArray(remoteProfiles) && remoteProfiles.length > 0) {
-          state.profiles = remoteProfiles.map(p => ({
-            id: p.id,
-            name: p.name,
-            avatarColor: p.avatar_color,
-            avatarEmoji: p.avatar_emoji,
-            pinHash: p.pin_hash,
-            salt: p.salt,
-            isAdmin: !!p.is_admin,
-            createdAt: p.created_at
-          }));
-          lsSet(STORAGE_KEYS.PROFILES, state.profiles);
-        } else if (Array.isArray(remoteProfiles) && remoteProfiles.length === 0 && state.profiles.length > 0) {
-          for (const p of state.profiles) await sbUpsertProfile(p);
-        }
-        if (Array.isArray(remoteSessions)) {
-          state.sessions = remoteSessions.map(s => ({
-            id: s.id,
-            profileId: s.profile_id,
-            startedAt: s.started_at,
-            durationSec: s.duration_sec,
-            chapters: s.chapters || [],
-            questionTypes: s.question_types || 'both',
-            caseCount: s.case_count || 0,
-            standaloneCount: s.standalone_count || 0,
-            score: s.score || 0,
-            totalQuestions: s.total_questions || 0,
-            results: s.results_json || []
-          }));
-          lsSet(STORAGE_KEYS.SESSIONS, state.sessions);
-        }
-        state.sbConnected = true;
-        updateSyncBadge();
+        await Promise.all([syncProfilesFromSupabase(), syncSessionsFromSupabase()]);
         return true;
       } catch (err) {
         console.warn('Supabase sync failed, using local fallback:', err);
@@ -830,12 +870,11 @@ table{border-collapse:collapse}
       const savedCfg = lsGet(STORAGE_KEYS.SB_CONFIG, null);
       state.sbConfig = (savedCfg && savedCfg.url) ? savedCfg : { ...DEFAULT_SUPABASE_CONFIG };
 
-      let profiles = lsGet(STORAGE_KEYS.PROFILES, null);
-      if (!profiles || profiles.length === 0) {
+      async function createDefaultProfiles() {
         const adminSalt = generateSalt();
         const s1Salt = generateSalt();
         const s2Salt = generateSalt();
-        profiles = [
+        const defs = [
           {
             id: 'prof_admin',
             name: 'Admin',
@@ -867,21 +906,49 @@ table{border-collapse:collapse}
             createdAt: new Date().toISOString()
           }
         ];
-        lsSet(STORAGE_KEYS.PROFILES, profiles);
+        lsSet(STORAGE_KEYS.PROFILES, defs);
+        return defs;
       }
-      state.profiles = profiles;
+
+      const hasCloud = !!(state.sbConfig.url && state.sbConfig.anonKey);
+      let profiles = lsGet(STORAGE_KEYS.PROFILES, null);
       state.sessions = lsGet(STORAGE_KEYS.SESSIONS, []);
 
-      // Render immediately from embedded bank + local cache (zero network wait)
-      render();
-
-      // Background sync with Supabase (non-blocking)
-      if (state.sbConfig.url && state.sbConfig.anonKey) {
-        syncFromSupabase().then((ok) => {
-          if (ok && (state.view === 'login' || state.view === 'history' || state.view === 'admin')) {
-            render();
+      if (profiles && profiles.length > 0) {
+        state.profiles = profiles;
+        state.profilesLoading = false;
+        render();
+        if (hasCloud) {
+          syncFromSupabase().then((ok) => {
+            if (ok && (state.view === 'login' || state.view === 'history' || state.view === 'admin')) {
+              render();
+            }
+          });
+        }
+      } else if (hasCloud) {
+        // Fresh device with cloud sync: show loading state instead of flashing dummy profiles
+        state.profiles = [];
+        state.profilesLoading = true;
+        render();
+        try {
+          await syncProfilesFromSupabase();
+          if (state.profiles.length === 0) {
+            state.profiles = await createDefaultProfiles();
+            await syncProfilesFromSupabase();
           }
-        });
+        } catch (e) {
+          state.sbConnected = false;
+          state.profiles = await createDefaultProfiles();
+        }
+        state.profilesLoading = false;
+        render();
+        syncSessionsFromSupabase().then(() => {
+          if (state.view === 'history' || state.view === 'admin') render();
+        }).catch(() => {});
+      } else {
+        state.profiles = await createDefaultProfiles();
+        state.profilesLoading = false;
+        render();
       }
 
       // Background check for external questions.json using browser cache (non-blocking)
@@ -954,6 +1021,7 @@ table{border-collapse:collapse}
       else if (state.view === 'test') renderTest(main);
       else if (state.view === 'results') renderResults(main);
       else if (state.view === 'history') renderHistory(main);
+      else if (state.view === 'browse') renderBrowse(main);
       else if (state.view === 'admin') renderAdmin(main);
     }
 
@@ -978,7 +1046,11 @@ table{border-collapse:collapse}
             </p>
 
             <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 mb-10">
-              ${state.profiles.map(p => `
+              ${state.profilesLoading ? `
+                <div class="px-6 py-8 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-300 text-sm font-medium">
+                  Loading profiles from cloud...
+                </div>
+              ` : state.profiles.map(p => `
                 <button data-profile-id="${escapeHtml(p.id)}" class="profile-card group flex flex-col items-center gap-3 focus:outline-none">
                   <div class="profile-avatar w-24 h-24 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-4xl sm:text-5xl shadow-xl relative border border-white/10" style="background-color: ${escapeHtml(p.avatarColor)}">
                     <span>${escapeHtml(p.avatarEmoji || p.name.charAt(0).toUpperCase())}</span>
@@ -1054,17 +1126,138 @@ table{border-collapse:collapse}
       return true;
     }
 
-    function getChapterStats(chId, mode = state.setup.importanceMode) {
-      const cases = state.bank.cases.filter(c => !c.isDuplicate && c.chapterId === chId && matchesImportance(c, mode));
-      const standalone = state.bank.standalone.filter(q => !q.isDuplicate && q.chapterId === chId && matchesImportance(q, mode));
+    function getUserBookmarks() {
+      if (!state.currentUser) return new Set();
+      const all = lsGet(STORAGE_KEYS.BOOKMARKS, {});
+      return new Set(all[state.currentUser.id] || []);
+    }
+
+    function toggleBookmark(itemId) {
+      if (!state.currentUser) return false;
+      const all = lsGet(STORAGE_KEYS.BOOKMARKS, {});
+      const set = new Set(all[state.currentUser.id] || []);
+      let added = false;
+      if (set.has(itemId)) set.delete(itemId);
+      else { set.add(itemId); added = true; }
+      all[state.currentUser.id] = Array.from(set);
+      lsSet(STORAGE_KEYS.BOOKMARKS, all);
+      return added;
+    }
+
+    function getUserNotes() {
+      if (!state.currentUser) return {};
+      const all = lsGet(STORAGE_KEYS.NOTES, {});
+      return all[state.currentUser.id] || {};
+    }
+
+    function saveUserNote(itemId, text) {
+      if (!state.currentUser) return;
+      const all = lsGet(STORAGE_KEYS.NOTES, {});
+      if (!all[state.currentUser.id]) all[state.currentUser.id] = {};
+      const clean = (text || '').trim();
+      if (clean) all[state.currentUser.id][itemId] = clean;
+      else delete all[state.currentUser.id][itemId];
+      lsSet(STORAGE_KEYS.NOTES, all);
+    }
+
+    function getWrongSet() {
+      const latest = {};
+      if (!state.currentUser) return new Set();
+      // state.sessions is newest-first
+      const userSess = state.sessions.filter(s => s.profileId === state.currentUser.id);
+      for (let i = userSess.length - 1; i >= 0; i--) {
+        for (const r of (userSess[i].results || [])) {
+          if (r.userOption === null || r.userOption === undefined) continue;
+          const itemId = r.type === 'case' ? (r.parentCaseId || (r.id ? r.id.split('_q')[0] : null)) : r.id;
+          if (!itemId) continue;
+          if (r.type === 'case') {
+            // Mark case wrong if any of its questions in latest attempt was wrong
+            if (!latest[itemId] || latest[itemId].sessIdx !== i) {
+              latest[itemId] = { sessIdx: i, anyWrong: !r.isCorrect };
+            } else if (!r.isCorrect) {
+              latest[itemId].anyWrong = true;
+            }
+          } else {
+            latest[itemId] = { sessIdx: i, anyWrong: !r.isCorrect };
+          }
+        }
+      }
+      const wrong = new Set();
+      for (const [id, info] of Object.entries(latest)) {
+        if (info.anyWrong) wrong.add(id);
+      }
+      return wrong;
+    }
+
+    function getStudyStreak(profileId) {
+      const days = new Set();
+      for (const s of state.sessions) {
+        if (s.profileId !== profileId || !s.startedAt) continue;
+        days.add(new Date(s.startedAt).toISOString().slice(0, 10));
+      }
+      if (!days.size) return 0;
+      let streak = 0;
+      const d = new Date();
+      const today = d.toISOString().slice(0, 10);
+      if (!days.has(today)) {
+        d.setDate(d.getDate() - 1);
+      }
+      while (days.has(d.toISOString().slice(0, 10))) {
+        streak++;
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function getAnsweredSet() {
+      const answered = new Set();
+      if (!state.currentUser) return answered;
+      for (const s of state.sessions) {
+        if (s.profileId !== state.currentUser.id) continue;
+        for (const r of (s.results || [])) {
+          if (r.userOption === null || r.userOption === undefined) continue;
+          if (r.type === 'case') {
+            if (r.parentCaseId) answered.add(r.parentCaseId);
+            else if (r.id) answered.add(r.id.split('_q')[0]);
+          } else if (r.id) {
+            answered.add(r.id);
+          }
+        }
+      }
+      return answered;
+    }
+
+    function matchesRepeat(item, repeatMode, filterSets) {
+      if (repeatMode === 'all') return true;
+      if (repeatMode === 'new') return !filterSets.answered.has(item.id);
+      if (repeatMode === 'repeat') return filterSets.answered.has(item.id);
+      if (repeatMode === 'wrong') return filterSets.wrong.has(item.id);
+      if (repeatMode === 'bookmarked') return filterSets.bookmarks.has(item.id);
+      return true;
+    }
+
+    function getFilterSets(repeatMode) {
+      return {
+        answered: (repeatMode === 'new' || repeatMode === 'repeat') ? getAnsweredSet() : new Set(),
+        wrong: repeatMode === 'wrong' ? getWrongSet() : new Set(),
+        bookmarks: repeatMode === 'bookmarked' ? getUserBookmarks() : new Set()
+      };
+    }
+
+    function getChapterStats(chId, mode = state.setup.importanceMode, repeatMode = state.setup.repeatMode, filterSets = null) {
+      const fs = filterSets || getFilterSets(repeatMode);
+      const cases = state.bank.cases.filter(c => !c.isDuplicate && c.chapterId === chId && matchesImportance(c, mode) && matchesRepeat(c, repeatMode, fs));
+      const standalone = state.bank.standalone.filter(q => !q.isDuplicate && q.chapterId === chId && matchesImportance(q, mode) && matchesRepeat(q, repeatMode, fs));
       return { cases, standalone };
     }
 
     function getAvailablePool() {
       const sel = new Set(state.setup.selectedChapters);
       const mode = state.setup.importanceMode;
-      const cases = state.bank.cases.filter(c => !c.isDuplicate && sel.has(c.chapterId) && matchesImportance(c, mode));
-      const standalone = state.bank.standalone.filter(q => !q.isDuplicate && sel.has(q.chapterId) && matchesImportance(q, mode));
+      const repeatMode = state.setup.repeatMode;
+      const fs = getFilterSets(repeatMode);
+      const cases = state.bank.cases.filter(c => !c.isDuplicate && sel.has(c.chapterId) && matchesImportance(c, mode) && matchesRepeat(c, repeatMode, fs));
+      const standalone = state.bank.standalone.filter(q => !q.isDuplicate && sel.has(q.chapterId) && matchesImportance(q, mode) && matchesRepeat(q, repeatMode, fs));
       return { cases, standalone };
     }
 
@@ -1074,9 +1267,43 @@ table{border-collapse:collapse}
       const wantStandalone = state.setup.questionType !== 'case';
       const caseWarn = wantCases && state.setup.caseCount > pool.cases.length;
       const sqWarn = wantStandalone && state.setup.standaloneCount > pool.standalone.length;
+      const uStats = computeUserStats(state.currentUser.id);
+      const answeredCount = getAnsweredSet().size;
+      const streak = getStudyStreak(state.currentUser.id);
+      const bmCount = getUserBookmarks().size;
+      const totalBankItems = state.bank.cases.filter(c => !c.isDuplicate).length + state.bank.standalone.filter(q => !q.isDuplicate).length;
+      const weakestCh = uStats.weakChapters.length ? uStats.weakChapters[0] : null;
 
       main.innerHTML = `
         <div class="max-w-6xl mx-auto w-full px-4 py-6 sm:py-8">
+          <!-- Study Readiness Banner -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-3.5 shadow-lg">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Accuracy</div>
+              <div class="text-xl font-extrabold text-indigo-400 mt-0.5">${uStats.avgPct}%</div>
+              <div class="text-[11px] text-slate-500">${uStats.totalCorrect}/${uStats.totalQ} correct</div>
+            </div>
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-3.5 shadow-lg">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Coverage</div>
+              <div class="text-xl font-extrabold text-white mt-0.5">${answeredCount}/${totalBankItems}</div>
+              <div class="text-[11px] text-slate-500">items practised</div>
+            </div>
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-3.5 shadow-lg">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Streak &amp; Saved</div>
+              <div class="text-xl font-extrabold text-amber-300 mt-0.5">${streak}d <span class="text-sm font-semibold text-slate-400">&bull; ${bmCount} saved</span></div>
+              <div class="text-[11px] text-slate-500">daily study streak</div>
+            </div>
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-3.5 shadow-lg flex flex-col justify-between">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Focus Area</div>
+              ${weakestCh ? `
+                <div class="text-xs font-bold text-rose-300 truncate mt-0.5">${escapeHtml(weakestCh.name)} (${weakestCh.pct}%)</div>
+                <button id="quick-weak-btn" data-ch="${weakestCh.chapterId}" class="mt-1.5 px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/35 text-rose-200 text-[11px] font-semibold text-center">Practise Weakest</button>
+              ` : `
+                <div class="text-xs font-semibold text-emerald-300 mt-0.5">All chapters solid!</div>
+                <button id="quick-browse-btn" class="mt-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold text-center">Browse Bank</button>
+              `}
+            </div>
+          </div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h1 class="text-2xl font-bold text-white">Build Practice Session</h1>
@@ -1146,6 +1373,38 @@ table{border-collapse:collapse}
                     ].map(opt => `
                       <button type="button" data-qtype="${opt.id}" class="qtype-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${state.setup.questionType === opt.id ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-500/20' : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700'}">
                         ${opt.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Repeat Questions</h2>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${[
+                      { id: 'all', label: 'Allow Repeats' },
+                      { id: 'new', label: 'New Only' },
+                      { id: 'wrong', label: 'Wrong Only' },
+                      { id: 'bookmarked', label: 'Bookmarked' },
+                      { id: 'repeat', label: 'Answered Only' }
+                    ].map(opt => `
+                      <button type="button" data-rmode="${opt.id}" class="rmode-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${state.setup.repeatMode === opt.id ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-500/20' : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700'}">
+                        ${opt.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Session Mode</h2>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${[
+                      { id: 'exam', label: 'Exam Mode', desc: 'Results at end' },
+                      { id: 'study', label: 'Study Mode', desc: 'Instant check' }
+                    ].map(opt => `
+                      <button type="button" data-smode="${opt.id}" class="smode-btn text-left px-3 py-2 rounded-xl border transition-all ${state.setup.sessionMode === opt.id ? 'bg-emerald-500/15 text-emerald-200 border-emerald-500/50' : 'bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700'}">
+                        <div class="text-xs font-bold">${opt.label}</div>
+                        <div class="text-[11px] opacity-75">${opt.desc}</div>
                       </button>
                     `).join('')}
                   </div>
@@ -1237,6 +1496,29 @@ table{border-collapse:collapse}
         });
       });
 
+      main.querySelectorAll('.rmode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.setup.repeatMode = btn.dataset.rmode;
+          renderSetup(main);
+        });
+      });
+
+      main.querySelectorAll('.smode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.setup.sessionMode = btn.dataset.smode;
+          renderSetup(main);
+        });
+      });
+
+      const qWeak = document.getElementById('quick-weak-btn');
+      if (qWeak) qWeak.addEventListener('click', () => {
+        state.setup.selectedChapters = [qWeak.dataset.ch];
+        state.setup.repeatMode = 'all';
+        renderSetup(main);
+      });
+      const qBrowse = document.getElementById('quick-browse-btn');
+      if (qBrowse) qBrowse.addEventListener('click', () => setView('browse'));
+
       const cc = document.getElementById('case-count-input');
       if (cc) cc.addEventListener('input', () => {
         state.setup.caseCount = Math.max(0, parseInt(cc.value || '0', 10));
@@ -1270,7 +1552,15 @@ table{border-collapse:collapse}
       return a;
     }
 
-    function startTestSession() {
+    function startTestSession(overrideItems = null, overrideMode = null) {
+      let chosenCases = [];
+      let chosenSq = [];
+      let items = [];
+      if (Array.isArray(overrideItems) && overrideItems.length) {
+        items = overrideItems;
+        chosenCases = items.filter(x => x.type === 'case');
+        chosenSq = items.filter(x => x.type === 'standalone');
+      } else {
       if (state.setup.selectedChapters.length === 0) {
         showToast('Please select at least one chapter.', 'warn');
         return;
@@ -1306,11 +1596,13 @@ table{border-collapse:collapse}
         }
         return picked;
       }
-      const chosenCases = pickUnique(pool.cases, wantCases, 'Case');
-      const chosenSq = pickUnique(pool.standalone, wantSq, 'SQ');
-      const items = [...chosenCases, ...chosenSq];
+      chosenCases = pickUnique(pool.cases, wantCases, 'Case');
+      chosenSq = pickUnique(pool.standalone, wantSq, 'SQ');
+      items = [...chosenCases, ...chosenSq];
+      }
 
       const answers = {};
+      const checked = {};
       const flagged = {};
       let totalMcqs = 0;
       for (const item of items) {
@@ -1329,6 +1621,7 @@ table{border-collapse:collapse}
         items,
         currentIndex: 0,
         answers,
+        checked,
         flagged,
         totalMcqs,
         caseCount: chosenCases.length,
@@ -1336,7 +1629,9 @@ table{border-collapse:collapse}
         chapters: [...state.setup.selectedChapters],
         questionTypes: state.setup.questionType,
         importanceMode: state.setup.importanceMode,
-        useTimer: state.setup.useTimer,
+        sessionMode: overrideMode || state.setup.sessionMode,
+        useTimer: overrideMode ? false : state.setup.useTimer,
+        paused: false,
         totalSeconds: state.setup.timerMinutes * 60,
         elapsedSeconds: 0,
         startedAt: new Date().toISOString(),
@@ -1345,7 +1640,7 @@ table{border-collapse:collapse}
 
       setView('test');
       state.activeTest.timerInterval = setInterval(() => {
-        if (!state.activeTest) return;
+        if (!state.activeTest || state.activeTest.paused) return;
         state.activeTest.elapsedSeconds++;
         const timerEl = document.getElementById('test-timer-display');
         if (timerEl) timerEl.textContent = formatTimer(state.activeTest);
@@ -1376,30 +1671,46 @@ table{border-collapse:collapse}
       if (!t) return setView('setup');
       const item = t.items[t.currentIndex];
       const isFlagged = !!t.flagged[item.id];
+      const isBookmarked = getUserBookmarks().has(item.id);
+      const hasNote = !!getUserNotes()[item.id];
       const answeredCount = Object.values(t.answers).filter(v => v !== null).length;
+      const pctDone = t.totalMcqs ? Math.round((answeredCount / t.totalMcqs) * 100) : 0;
 
       main.innerHTML = `
         <div class="max-w-6xl mx-auto w-full px-4 py-5 flex-1 flex flex-col">
+          <!-- Progress Bar -->
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div class="h-full bg-indigo-500 transition-all" style="width:${pctDone}%"></div>
+          </div>
+
           <!-- Top Bar -->
           <div class="bg-slate-900/90 rounded-2xl border border-slate-800 px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg ${item.type === 'case' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'}">
-                ${item.type === 'case' ? 'Case scenario' : 'Standalone question'}
+                ${item.type === 'case' ? 'Case scenario' : 'Standalone'}
               </span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${t.sessionMode === 'study' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300'}">${t.sessionMode === 'study' ? 'Study Mode' : 'Exam Mode'}</span>
               ${renderImportanceBadge(item)}
               <span class="text-xs font-medium text-slate-400">${escapeHtml(getChapterName(item.chapterId))}</span>
-              <span class="text-sm font-semibold text-white">Item ${t.currentIndex + 1} of ${t.items.length}</span>
+              <span class="text-sm font-semibold text-white">Item ${t.currentIndex + 1}/${t.items.length}</span>
             </div>
 
-            <div class="flex items-center gap-2.5">
-              <span class="text-xs font-medium text-slate-400">${answeredCount}/${t.totalMcqs} answered</span>
-              <div class="px-3 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-sm font-bold ${t.useTimer && (t.totalSeconds - t.elapsedSeconds) < 60 ? 'text-rose-400' : 'text-slate-100'}" id="test-timer-display">
-                ${formatTimer(t)}
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-medium text-slate-400">${answeredCount}/${t.totalMcqs}</span>
+              <div class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs font-bold ${t.useTimer && (t.totalSeconds - t.elapsedSeconds) < 60 ? 'text-rose-400' : 'text-slate-100'}" id="test-timer-display">
+                ${formatTimer(t)}${t.paused ? ' (Paused)' : ''}
               </div>
-              <button id="flag-item-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${isFlagged ? 'bg-amber-500/20 border-amber-500/50 text-amber-300' : 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'}">
+              <button id="pause-timer-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800">${t.paused ? 'Resume' : 'Pause'}</button>
+              <button id="bm-item-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${isBookmarked ? 'bg-indigo-500/20 border-indigo-500/50 text-indigo-300' : 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'}">
+                ${isBookmarked ? '🔖 Saved' : '🔖 Save'}
+              </button>
+              <button id="note-item-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${hasNote ? 'bg-amber-500/15 border-amber-500/40 text-amber-300' : 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'}">
+                📝 Note
+              </button>
+              <button id="flag-item-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${isFlagged ? 'bg-amber-500/20 border-amber-500/50 text-amber-300' : 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'}">
                 ${isFlagged ? '★ Flagged' : '☆ Flag'}
               </button>
-              <button id="submit-test-btn" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm">
+              <button id="submit-test-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm">
                 Finish &amp; Submit
               </button>
             </div>
@@ -1468,6 +1779,33 @@ table{border-collapse:collapse}
         renderTest(main);
       });
 
+      document.getElementById('pause-timer-btn').addEventListener('click', () => {
+        t.paused = !t.paused;
+        renderTest(main);
+      });
+
+      document.getElementById('bm-item-btn').addEventListener('click', () => {
+        const added = toggleBookmark(item.id);
+        showToast(added ? 'Saved to bookmarks.' : 'Removed from bookmarks.', 'info');
+        renderTest(main);
+      });
+
+      document.getElementById('note-item-btn').addEventListener('click', () => {
+        openNoteModal(item.id, () => renderTest(main));
+      });
+
+      main.querySelectorAll('.study-check-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.qid;
+          if (!t.answers[qid]) {
+            showToast('Select an option first.', 'warn');
+            return;
+          }
+          t.checked[qid] = true;
+          renderTest(main);
+        });
+      });
+
       document.getElementById('prev-item-btn').addEventListener('click', () => {
         if (t.currentIndex > 0) { t.currentIndex--; renderTest(main); }
       });
@@ -1500,7 +1838,7 @@ table{border-collapse:collapse}
             ${item.questions.map((q, idx) => {
               const qid = `${item.id}_q${q.number}`;
               const chosen = t.answers[qid];
-              return renderMcqCard(qid, `Q${idx + 1}.`, q.question, q.options, chosen);
+              return renderMcqCard(qid, `Q${idx + 1}.`, q.question, q.options, chosen, q.correctOption, q.explanation, t);
             }).join('')}
           </div>
         </div>
@@ -1511,14 +1849,16 @@ table{border-collapse:collapse}
       const chosen = t.answers[item.id];
       return `
         <div class="max-w-3xl mx-auto">
-          ${renderMcqCard(item.id, `Question #${item.questionNumber}`, item.question, item.options, chosen)}
+          ${renderMcqCard(item.id, `Question #${item.questionNumber}`, item.question, item.options, chosen, item.correctOption, item.explanation, t)}
         </div>
       `;
     }
 
-    function renderMcqCard(qid, prefix, questionText, options, chosen) {
+    function renderMcqCard(qid, prefix, questionText, options, chosen, correctOpt, explanation, t) {
+      const isChecked = t.sessionMode === 'study' && !!t.checked[qid];
+      const isRight = isChecked && chosen === correctOpt;
       return `
-        <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-5 shadow-lg">
+        <div class="bg-slate-900/90 rounded-2xl border ${isChecked ? (isRight ? 'border-emerald-500/40' : 'border-rose-500/40') : 'border-slate-800'} p-5 shadow-lg">
           <div class="text-sm font-semibold text-slate-100 mb-3 flex gap-2">
             <span class="text-indigo-400 shrink-0">${escapeHtml(prefix)}</span>
             <div class="flex-1">${renderRichText(questionText)}</div>
@@ -1526,16 +1866,57 @@ table{border-collapse:collapse}
           <div class="space-y-2">
             ${options.map(opt => {
               const isSel = chosen === opt.key;
+              let cls = isSel ? 'border-indigo-500 bg-indigo-500/15' : 'border-slate-800 bg-slate-950/60 hover:border-slate-700';
+              if (isChecked) {
+                if (opt.key === correctOpt) cls = 'border-emerald-500/60 bg-emerald-500/15';
+                else if (isSel) cls = 'border-rose-500/60 bg-rose-500/15';
+              }
               return `
-                <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isSel ? 'border-indigo-500 bg-indigo-500/15' : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'}">
-                  <input type="radio" name="opt_${escapeHtml(qid)}" data-qid="${escapeHtml(qid)}" value="${escapeHtml(opt.key)}" class="mcq-opt mt-1 w-4 h-4 accent-indigo-500" ${isSel ? 'checked' : ''} />
+                <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${cls}">
+                  <input type="radio" name="opt_${escapeHtml(qid)}" data-qid="${escapeHtml(qid)}" value="${escapeHtml(opt.key)}" class="mcq-opt mt-1 w-4 h-4 accent-indigo-500" ${isSel ? 'checked' : ''} ${isChecked ? 'disabled' : ''} />
                   <span class="text-sm text-slate-200"><strong class="uppercase mr-1.5 text-slate-400">(${escapeHtml(opt.key)})</strong>${escapeHtml(opt.text)}</span>
                 </label>
               `;
             }).join('')}
           </div>
+          ${t.sessionMode === 'study' && !isChecked ? `
+            <div class="mt-3 flex justify-end">
+              <button type="button" data-qid="${escapeHtml(qid)}" class="study-check-btn px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Check Answer</button>
+            </div>
+          ` : ''}
+          ${isChecked ? `
+            <div class="mt-3 bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300">
+              <div class="font-bold mb-1 ${isRight ? 'text-emerald-300' : 'text-rose-300'}">${isRight ? '✓ Correct!' : `✗ Incorrect · Correct answer: (${escapeHtml(correctOpt).toUpperCase()})`}</div>
+              ${explanation ? renderRichText(explanation) : ''}
+            </div>
+          ` : ''}
         </div>
       `;
+    }
+
+    function openNoteModal(itemId, onSaved) {
+      const notes = getUserNotes();
+      const existing = notes[itemId] || '';
+      openModal(`
+        <h3 class="text-lg font-bold text-white mb-2">Personal Study Note</h3>
+        <p class="text-xs text-slate-400 mb-3">Saved privately to your profile on this device.</p>
+        <form id="note-form" class="space-y-3">
+          <textarea id="note-textarea" rows="4" placeholder="Write a formula, key takeaway, or reminder..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(existing)}</textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" id="note-cancel-btn" class="px-4 py-2 text-sm text-slate-400 hover:text-white">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Save Note</button>
+          </div>
+        </form>
+      `);
+      setTimeout(() => document.getElementById('note-textarea').focus(), 40);
+      document.getElementById('note-cancel-btn').addEventListener('click', closeModal);
+      document.getElementById('note-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveUserNote(itemId, document.getElementById('note-textarea').value);
+        closeModal();
+        showToast('Note saved.', 'success');
+        if (onSaved) onSaved();
+      });
     }
 
     function confirmSubmitModal() {
@@ -1645,6 +2026,9 @@ table{border-collapse:collapse}
       const res = state.lastResult;
       if (!res) return setView('setup');
       const pct = res.totalQuestions ? Math.round((res.score / res.totalQuestions) * 100) : 0;
+      const wrongList = res.results.filter(r => !r.isCorrect);
+      const shown = state.resultsWrongOnly ? wrongList : res.results;
+      const bms = getUserBookmarks();
 
       main.innerHTML = `
         <div class="max-w-4xl mx-auto w-full px-4 py-8">
@@ -1655,16 +2039,27 @@ table{border-collapse:collapse}
                 <h1 class="text-3xl font-extrabold text-white mt-1">${res.score} / ${res.totalQuestions} (${pct}%)</h1>
                 <p class="text-sm text-slate-400 mt-1">Time taken: <strong class="text-slate-200">${formatDuration(res.durationSec)}</strong> &bull; ${res.caseCount} Case(s), ${res.standaloneCount} Standalone</p>
               </div>
-              <div class="flex gap-2">
+              <div class="flex flex-wrap gap-2">
+                ${wrongList.length ? `<button id="res-retry-wrong-btn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold">Retry ${wrongList.length} Wrong</button>` : ''}
                 <button id="res-history-btn" class="px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-sm font-semibold text-slate-200 hover:bg-slate-800">My History</button>
                 <button id="res-new-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">New Practice</button>
               </div>
             </div>
           </div>
 
-          <h2 class="text-lg font-bold text-white mb-4">Answers &amp; Explanations</h2>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="text-lg font-bold text-white">Answers &amp; Explanations</h2>
+            ${wrongList.length ? `
+              <button id="res-filter-wrong-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${state.resultsWrongOnly ? 'bg-rose-500/20 border-rose-500/50 text-rose-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800'}">
+                ${state.resultsWrongOnly ? 'Showing Wrong Only' : `Filter: Wrong Only (${wrongList.length})`}
+              </button>
+            ` : ''}
+          </div>
           <div class="space-y-4">
-            ${res.results.map((r, i) => `
+            ${shown.map((r, i) => {
+              const parentId = r.type === 'case' ? (r.parentCaseId || r.id.split('_q')[0]) : r.id;
+              const isBm = bms.has(parentId);
+              return `
               <div class="bg-slate-900/90 rounded-2xl border ${r.isCorrect ? 'border-emerald-500/35' : 'border-rose-500/35'} p-5 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div class="flex flex-wrap items-center gap-2">
@@ -1675,7 +2070,10 @@ table{border-collapse:collapse}
                     <span class="text-xs font-medium text-slate-400">${escapeHtml(getChapterName(r.chapterId))}</span>
                     <span class="text-xs text-slate-500">${r.type === 'case' ? `Case ${r.caseNumber}` : `Standalone #${r.questionNumber}`}</span>
                   </div>
-                  <span class="text-xs font-bold text-slate-500">#${i + 1}</span>
+                  <div class="flex items-center gap-2">
+                    <button data-bmid="${escapeHtml(parentId)}" class="res-bm-btn px-2 py-1 rounded-lg text-[11px] font-semibold border ${isBm ? 'bg-indigo-500/20 border-indigo-500/50 text-indigo-300' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'}">${isBm ? '🔖 Saved' : '🔖 Save'}</button>
+                    <span class="text-xs font-bold text-slate-500">#${i + 1}</span>
+                  </div>
                 </div>
                 <div class="text-sm font-semibold text-slate-100 mb-3">${renderRichText(r.question)}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-xs">
@@ -1695,13 +2093,36 @@ table{border-collapse:collapse}
                   </div>
                 ` : ''}
               </div>
-            `).join('')}
+            `;}).join('')}
           </div>
         </div>
       `;
 
       document.getElementById('res-new-btn').addEventListener('click', () => setView('setup'));
       document.getElementById('res-history-btn').addEventListener('click', () => setView('history'));
+      const fBtn = document.getElementById('res-filter-wrong-btn');
+      if (fBtn) fBtn.addEventListener('click', () => { state.resultsWrongOnly = !state.resultsWrongOnly; renderResults(main); });
+      const retryBtn = document.getElementById('res-retry-wrong-btn');
+      if (retryBtn) retryBtn.addEventListener('click', () => {
+        const seen = new Set();
+        const items = [];
+        for (const r of wrongList) {
+          const pid = r.type === 'case' ? (r.parentCaseId || r.id.split('_q')[0]) : r.id;
+          if (seen.has(pid)) continue;
+          seen.add(pid);
+          const found = r.type === 'case'
+            ? state.bank.cases.find(c => c.id === pid)
+            : state.bank.standalone.find(q => q.id === pid);
+          if (found) items.push(found);
+        }
+        if (items.length) startTestSession(items, 'study');
+      });
+      main.querySelectorAll('.res-bm-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          toggleBookmark(b.dataset.bmid);
+          renderResults(main);
+        });
+      });
     }
 
     // =========================================================================
@@ -1742,9 +2163,13 @@ table{border-collapse:collapse}
 
     function renderHistory(main) {
       const stats = computeUserStats(state.currentUser.id);
+      const recent12 = stats.sessions.slice(0, 12).reverse();
       main.innerHTML = `
         <div class="max-w-5xl mx-auto w-full px-4 py-8">
-          <h1 class="text-2xl font-bold text-white mb-6">My Practice History</h1>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <h1 class="text-2xl font-bold text-white">My Practice History</h1>
+            <button id="export-my-hist-btn" class="px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200">Export My History (JSON)</button>
+          </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
             <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 shadow-lg">
@@ -1765,6 +2190,20 @@ table{border-collapse:collapse}
             </div>
           </div>
 
+          ${recent12.length ? `
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-5 shadow-lg mb-6">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Recent Score Trend (Last ${recent12.length} Sessions)</h2>
+              <div class="flex items-end gap-2 h-24 pt-2">
+                ${recent12.map(s => {
+                  const p = s.totalQuestions ? Math.round((s.score / s.totalQuestions) * 100) : 0;
+                  return `<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="${s.score}/${s.totalQuestions} (${p}%)">
+                    <span class="text-[10px] font-bold text-slate-400">${p}%</span>
+                    <div class="w-full rounded-t-lg ${p >= 70 ? 'bg-emerald-500' : p >= 50 ? 'bg-amber-500' : 'bg-rose-500'}" style="height:${Math.max(8, p * 0.7)}%"></div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
           <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-5 shadow-lg mb-6">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Chapter-wise Accuracy (Weakest First)</h2>
             ${stats.chapterPerf.length === 0 ? '<p class="text-sm text-slate-400">Complete a practice session to see your chapter breakdown.</p>' : `
@@ -1824,12 +2263,136 @@ table{border-collapse:collapse}
         </div>
       `;
 
+      const expBtn = document.getElementById('export-my-hist-btn');
+      if (expBtn) expBtn.addEventListener('click', () => {
+        downloadJson({ exportedAt: new Date().toISOString(), user: state.currentUser.name, sessions: stats.sessions }, `${state.currentUser.name.toLowerCase()}-scpm-history.json`);
+      });
+
       main.querySelectorAll('.exp-sess-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.expandedHistoryId = state.expandedHistoryId === btn.dataset.expId ? null : btn.dataset.expId;
           renderHistory(main);
         });
       });
+    }
+
+    // =========================================================================
+    // VIEW 5B: Browse & Search Question Bank
+    // =========================================================================
+    function renderBrowse(main) {
+      const q = (state.browseQuery || '').trim().toLowerCase();
+      const bms = getUserBookmarks();
+      const notes = getUserNotes();
+
+      const allItems = [
+        ...state.bank.cases.filter(c => !c.isDuplicate),
+        ...state.bank.standalone.filter(sq => !sq.isDuplicate)
+      ].filter(it => {
+        if (state.browseChapter !== 'all' && it.chapterId !== state.browseChapter) return false;
+        if (state.browseImportance !== 'all' && (it.importance || 'standard') !== state.browseImportance) return false;
+        if (state.browseBookmarkedOnly && !bms.has(it.id)) return false;
+        if (q) {
+          const hay = it.type === 'case'
+            ? (it.title + ' ' + it.caseText + ' ' + it.questions.map(x => x.question + ' ' + x.explanation).join(' ')).toLowerCase()
+            : (it.question + ' ' + it.explanation).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const shown = allItems.slice(0, 60);
+
+      main.innerHTML = `
+        <div class="max-w-5xl mx-auto w-full px-4 py-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h1 class="text-2xl font-bold text-white">Browse &amp; Search Bank</h1>
+              <p class="text-sm text-slate-400">Explore all ${allItems.length} matching items, read explanations, and manage bookmarks &amp; notes.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 mb-6 shadow-lg space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="browse-search-in" type="text" value="${escapeHtml(state.browseQuery)}" placeholder="Search keyword (e.g. Kano, EVA, Kaizen)..." class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+              <select id="browse-ch-sel" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-sm">
+                <option value="all">All Chapters</option>
+                ${state.bank.chapters.map(c => `<option value="${c.id}" ${state.browseChapter === c.id ? 'selected' : ''}>${escapeHtml(c.shortName)}</option>`).join('')}
+              </select>
+              <select id="browse-imp-sel" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-sm">
+                <option value="all">All Importance</option>
+                <option value="high" ${state.browseImportance === 'high' ? 'selected' : ''}>High Importance</option>
+                <option value="medium" ${state.browseImportance === 'medium' ? 'selected' : ''}>Important</option>
+                <option value="standard" ${state.browseImportance === 'standard' ? 'selected' : ''}>Standard</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
+                <input id="browse-bm-chk" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded" ${state.browseBookmarkedOnly ? 'checked' : ''} />
+                Bookmarked Only (${bms.size})
+              </label>
+              <span class="text-xs text-slate-400">Showing ${shown.length} of ${allItems.length}</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${shown.length === 0 ? '<div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-8 text-center text-sm text-slate-400">No questions match your search filters.</div>' : shown.map(it => {
+              const isExp = state.browseExpandedId === it.id;
+              const isBm = bms.has(it.id);
+              const note = notes[it.id];
+              return `
+                <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 shadow-lg">
+                  <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${it.type === 'case' ? 'bg-purple-500/20 text-purple-300' : 'bg-sky-500/20 text-sky-300'}">${it.type === 'case' ? `Case ${it.caseNumber} (${it.questions.length} MCQs)` : `Standalone #${it.questionNumber}`}</span>
+                        ${renderImportanceBadge(it, true)}
+                        <span class="text-xs text-slate-400">${escapeHtml(getChapterName(it.chapterId))}</span>
+                      </div>
+                      <div class="text-sm font-semibold text-white line-clamp-2">${escapeHtml(it.type === 'case' ? it.title : it.question)}</div>
+                      ${note ? `<div class="mt-1.5 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2.5 py-1">📝 ${escapeHtml(note)}</div>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button data-bmid="${it.id}" class="br-bm-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border ${isBm ? 'bg-indigo-500/20 border-indigo-500/50 text-indigo-300' : 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'}">${isBm ? '🔖 Saved' : '🔖 Save'}</button>
+                      <button data-noteid="${it.id}" class="br-note-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-950 text-slate-300 hover:bg-slate-800">📝</button>
+                      <button data-expid="${it.id}" class="br-exp-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">${isExp ? 'Collapse' : 'Read'}</button>
+                    </div>
+                  </div>
+                  ${isExp ? `
+                    <div class="mt-4 pt-4 border-t border-slate-800 space-y-4">
+                      ${it.type === 'case' ? `
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 text-sm text-slate-300">${renderRichText(it.caseText)}</div>
+                        ${it.questions.map((sub, idx) => `
+                          <div class="border border-slate-800 rounded-xl p-4 bg-slate-950/40">
+                            <div class="text-sm font-semibold text-white mb-2">Q${idx + 1}. ${escapeHtml(sub.question)}</div>
+                            <div class="space-y-1 text-xs mb-2">
+                              ${sub.options.map(o => `<div class="p-2 rounded-lg border ${o.key === sub.correctOption ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-semibold' : 'border-slate-800 text-slate-400'}">(${escapeHtml(o.key)}) ${escapeHtml(o.text)}</div>`).join('')}
+                            </div>
+                            ${sub.explanation ? `<div class="text-xs text-slate-300 bg-slate-900 rounded-lg p-3">${renderRichText(sub.explanation)}</div>` : ''}
+                          </div>
+                        `).join('')}
+                      ` : `
+                        <div class="space-y-1.5 text-xs">
+                          ${it.options.map(o => `<div class="p-2.5 rounded-lg border ${o.key === it.correctOption ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-semibold' : 'border-slate-800 text-slate-400'}">(${escapeHtml(o.key)}) ${escapeHtml(o.text)}</div>`).join('')}
+                        </div>
+                        ${it.explanation ? `<div class="text-xs text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">${renderRichText(it.explanation)}</div>` : ''}
+                      `}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      const sIn = document.getElementById('browse-search-in');
+      sIn.addEventListener('input', () => { state.browseQuery = sIn.value; renderBrowse(main); setTimeout(() => { const el = document.getElementById('browse-search-in'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 0); });
+      document.getElementById('browse-ch-sel').addEventListener('change', (e) => { state.browseChapter = e.target.value; renderBrowse(main); });
+      document.getElementById('browse-imp-sel').addEventListener('change', (e) => { state.browseImportance = e.target.value; renderBrowse(main); });
+      document.getElementById('browse-bm-chk').addEventListener('change', (e) => { state.browseBookmarkedOnly = e.target.checked; renderBrowse(main); });
+      main.querySelectorAll('.br-bm-btn').forEach(b => b.addEventListener('click', () => { toggleBookmark(b.dataset.bmid); renderBrowse(main); }));
+      main.querySelectorAll('.br-note-btn').forEach(b => b.addEventListener('click', () => openNoteModal(b.dataset.noteid, () => renderBrowse(main))));
+      main.querySelectorAll('.br-exp-btn').forEach(b => b.addEventListener('click', () => { state.browseExpandedId = state.browseExpandedId === b.dataset.expid ? null : b.dataset.expid; renderBrowse(main); }));
     }
 
     // =========================================================================
@@ -2131,7 +2694,7 @@ table{border-collapse:collapse}
             <div class="flex flex-wrap gap-2">
               <select id="adm-ch-filter" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 text-xs font-medium">
                 ${state.bank.chapters.map(c => {
-                  const st = getChapterStats(c.id, 'all');
+                  const st = getChapterStats(c.id, 'all', 'all');
                   return `<option value="${c.id}" ${chId === c.id ? 'selected' : ''}>${escapeHtml(c.shortName)} (${st.cases.length}C / ${st.standalone.length}S)</option>`;
                 }).join('')}
               </select>
@@ -2297,6 +2860,28 @@ table{border-collapse:collapse}
       a.remove();
       URL.revokeObjectURL(url);
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'test' || !state.activeTest) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) return;
+      if (!document.getElementById('modal-backdrop').classList.contains('hidden')) return;
+      const t = state.activeTest;
+      if (e.key === 'ArrowLeft' && t.currentIndex > 0) {
+        t.currentIndex--;
+        renderTest(document.getElementById('app-main'));
+      } else if (e.key === 'ArrowRight' && t.currentIndex < t.items.length - 1) {
+        t.currentIndex++;
+        renderTest(document.getElementById('app-main'));
+      } else if (e.key.toLowerCase() === 'f') {
+        const item = t.items[t.currentIndex];
+        t.flagged[item.id] = !t.flagged[item.id];
+        renderTest(document.getElementById('app-main'));
+      } else if (e.key.toLowerCase() === 'b') {
+        const item = t.items[t.currentIndex];
+        toggleBookmark(item.id);
+        renderTest(document.getElementById('app-main'));
+      }
+    });
 
     init();
   })();
