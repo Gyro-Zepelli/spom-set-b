@@ -373,8 +373,10 @@ table{border-collapse:collapse}
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
     @media (max-width: 640px) {
-      .md-content table { display: block; overflow-x: auto; white-space: nowrap; }
+      .md-content table { font-size: 0.78rem; }
+      .md-content th, .md-content td { padding: 0.35rem 0.5rem; }
     }
+    .md-list-item { padding: 0.25rem 0 0.25rem 0.75rem; border-left: 2px solid #334155; margin: 0.3rem 0; color: #cbd5e1; line-height: 1.6; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -613,44 +615,84 @@ table{border-collapse:collapse}
         .replace(/"/g, '&quot;');
     }
 
+    function isListStart(line) {
+      if (!line) return false;
+      if (/^[•\-\*▪◦♦]\s+/.test(line)) return true;
+      if (/^(?:\([ivx]+\)|[ivx]+\.)\s+/i.test(line)) return true;
+      if (/^(?:i|ii|iii|iv|v|vi)\s+[A-Z]/.test(line)) return true;
+      if (/^(?:\(\d+\)|\d+\.)\s+/.test(line)) return true;
+      if (/^\([a-h]\)\s+/i.test(line)) return true;
+      return false;
+    }
+
     function renderRichText(raw) {
       if (!raw) return '';
-      const lines = String(raw).split('\n');
+      let lines = String(raw).split('\n').map(l => l.trim());
+      // Remove trailing standalone "Option" / "Options" line
+      while (lines.length && (lines[lines.length - 1] === '' || /^Options?\s*:?$/i.test(lines[lines.length - 1]))) {
+        lines.pop();
+      }
       let html = '';
       let i = 0;
       while (i < lines.length) {
-        const line = lines[i].trim();
-        if (line.startsWith('|') && line.endsWith('|')) {
+        const line = lines[i];
+        if (!line) { i++; continue; }
+        if (/^Options?\s*:?$/i.test(line)) { i++; continue; }
+
+        if (line.startsWith('|')) {
           const tableLines = [];
-          while (i < lines.length && lines[i].trim().startsWith('|')) {
-            tableLines.push(lines[i].trim());
+          while (i < lines.length && lines[i].startsWith('|')) {
+            tableLines.push(lines[i]);
             i++;
           }
           html += buildHtmlTable(tableLines);
           continue;
         }
-        if (line === '') {
-          i++;
-          continue;
-        }
-        if (/^[•\-\*]\s+/.test(line)) {
+
+        if (/^[•\-\*▪◦♦]\s+/.test(line)) {
           html += '<ul>';
-          while (i < lines.length && /^[•\-\*]\s+/.test(lines[i].trim())) {
-            const item = lines[i].trim().replace(/^[•\-\*]\s+/, '');
-            html += `<li>${formatInline(item)}</li>`;
+          while (i < lines.length && /^[•\-\*▪◦♦]\s+/.test(lines[i])) {
+            const parts = [lines[i].replace(/^[•\-\*▪◦♦]\s+/, '')];
             i++;
+            while (i < lines.length && lines[i] && !lines[i].startsWith('|') && !isListStart(lines[i]) && !/^Options?\s*:?$/i.test(lines[i])) {
+              parts.push(lines[i]);
+              i++;
+            }
+            html += `<li>${formatInline(parts.join(' ').replace(/\s{2,}/g, ' '))}</li>`;
           }
           html += '</ul>';
           continue;
         }
+
+        if (isListStart(line)) {
+          while (i < lines.length && isListStart(lines[i])) {
+            const parts = [lines[i]];
+            i++;
+            while (i < lines.length && lines[i] && !lines[i].startsWith('|') && !isListStart(lines[i]) && !/^Options?\s*:?$/i.test(lines[i])) {
+              parts.push(lines[i]);
+              i++;
+            }
+            const joined = parts.join(' ').replace(/\s{2,}/g, ' ');
+            const m = joined.match(/^((?:\([ivx]+\)|[ivx]+\.|\(\d+\)|\d+\.|\([a-h]\)|(?:i|ii|iii|iv|v|vi)(?=\s+[A-Z])))\s+(.*)$/i);
+            if (m) {
+              html += `<div class="md-list-item"><strong class="text-indigo-300 mr-1.5">${escapeHtml(m[1])}</strong>${formatInline(m[2])}</div>`;
+            } else {
+              html += `<div class="md-list-item">${formatInline(joined)}</div>`;
+            }
+          }
+          continue;
+        }
+
         const para = [];
         while (i < lines.length) {
-          const cur = lines[i].trim();
-          if (cur === '' || cur.startsWith('|') || /^[•\-\*]\s+/.test(cur)) break;
+          const cur = lines[i];
+          if (!cur || cur.startsWith('|') || isListStart(cur) || /^Options?\s*:?$/i.test(cur)) break;
           para.push(cur);
           i++;
+          // Keep headings / colons on their own line
+          if (cur.endsWith(':') || cur.endsWith(':-') || cur.endsWith('–') || cur.endsWith('−')) break;
         }
-        html += `<p>${formatInline(para.join(' '))}</p>`;
+        html += `<p>${formatInline(para.join(' ').replace(/\s{2,}/g, ' '))}</p>`;
       }
       return `<div class="md-content">${html}</div>`;
     }
@@ -662,27 +704,34 @@ table{border-collapse:collapse}
     }
 
     function buildHtmlTable(tableLines) {
-      const rows = [];
+      const rawRows = [];
       for (const tl of tableLines) {
-        if (/^\|[\s\-\|:]+\|$/.test(tl)) continue;
-        const cells = tl.slice(1, -1).split('|').map(c => c.trim());
-        rows.push(cells);
+        if (/^\|[\s\-\|:]+\|?$/.test(tl)) continue;
+        let trimmed = tl.replace(/^\|/, '').replace(/\|$/, '');
+        const cells = trimmed.split('|').map(c => c.replace(/\s{2,}/g, ' ').trim());
+        if (cells.some(c => c !== '')) rawRows.push(cells);
       }
-      if (!rows.length) return '';
-      const maxCols = Math.max(...rows.map(r => r.length));
-      let out = '<table><thead><tr>';
+      if (!rawRows.length) return '';
+      const maxCols = Math.max(...rawRows.map(r => r.length));
+      // Drop columns that are completely empty across all rows
+      const keepCols = [];
       for (let c = 0; c < maxCols; c++) {
-        out += `<th>${formatInline(rows[0][c] || '')}</th>`;
+        if (rawRows.some(r => (r[c] || '') !== '')) keepCols.push(c);
+      }
+      if (!keepCols.length) return '';
+      let out = '<div class="overflow-x-auto my-2"><table><thead><tr>';
+      for (const c of keepCols) {
+        out += `<th>${formatInline(rawRows[0][c] || '')}</th>`;
       }
       out += '</tr></thead><tbody>';
-      for (let r = 1; r < rows.length; r++) {
+      for (let r = 1; r < rawRows.length; r++) {
         out += '<tr>';
-        for (let c = 0; c < maxCols; c++) {
-          out += `<td>${formatInline(rows[r][c] || '')}</td>`;
+        for (const c of keepCols) {
+          out += `<td>${formatInline(rawRows[r][c] || '')}</td>`;
         }
         out += '</tr>';
       }
-      out += '</tbody></table>';
+      out += '</tbody></table></div>';
       return out;
     }
 
@@ -1861,7 +1910,7 @@ table{border-collapse:collapse}
         <div class="bg-slate-900/90 rounded-2xl border ${isChecked ? (isRight ? 'border-emerald-500/40' : 'border-rose-500/40') : 'border-slate-800'} p-5 shadow-lg">
           <div class="text-sm font-semibold text-slate-100 mb-3 flex gap-2">
             <span class="text-indigo-400 shrink-0">${escapeHtml(prefix)}</span>
-            <div class="flex-1">${renderRichText(questionText)}</div>
+            <div class="flex-1 min-w-0">${renderRichText(questionText)}</div>
           </div>
           <div class="space-y-2">
             ${options.map(opt => {
@@ -2363,7 +2412,7 @@ table{border-collapse:collapse}
                         <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 text-sm text-slate-300">${renderRichText(it.caseText)}</div>
                         ${it.questions.map((sub, idx) => `
                           <div class="border border-slate-800 rounded-xl p-4 bg-slate-950/40">
-                            <div class="text-sm font-semibold text-white mb-2">Q${idx + 1}. ${escapeHtml(sub.question)}</div>
+                            <div class="text-sm font-semibold text-white mb-2 flex gap-2"><span class="text-indigo-400 shrink-0">Q${idx + 1}.</span><div class="flex-1 min-w-0">${renderRichText(sub.question)}</div></div>
                             <div class="space-y-1 text-xs mb-2">
                               ${sub.options.map(o => `<div class="p-2 rounded-lg border ${o.key === sub.correctOption ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200 font-semibold' : 'border-slate-800 text-slate-400'}">(${escapeHtml(o.key)}) ${escapeHtml(o.text)}</div>`).join('')}
                             </div>
